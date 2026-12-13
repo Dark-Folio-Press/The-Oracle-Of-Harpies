@@ -1322,7 +1322,7 @@ async function renderLittleBook() {
     console.error(error);
   }
 }
-  // ─── Complete Little Book popup ─────────────────────────────────────────────
+ // ─── Complete Little Book popup ─────────────────────────────────────────────
 
 const bookModal = document.getElementById("littleBookModal");
 const bookButton = document.getElementById("btnLittleBook");
@@ -1335,6 +1335,8 @@ bookButton.addEventListener("click", async () => {
   }
 
   bookModal.classList.add("open");
+  bookModal.setAttribute("aria-hidden", "false");
+});
 
 bookClose.addEventListener("click", () => {
   bookModal.classList.remove("open");
