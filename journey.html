@@ -546,9 +546,43 @@ function render(index) {
   $("btnPrev").disabled = index === 0;
   $("btnNext").disabled = index === cards.length - 1;
 
+  renderLittleBook(card);
   renderDetails(card);
-}
+ }
+function renderLittleBook(card) {
+  const entry = card.littleBook;
+  const section = $("littleBookDetails");
 
+  section.replaceChildren();
+
+  if (!entry) return;
+
+  const heading = document.createElement("h2");
+  heading.textContent = "A Little Book of Meanings";
+  section.appendChild(heading);
+
+  const keywords = document.createElement("p");
+  keywords.className = "book-keywords";
+  keywords.textContent = entry.keywords || "";
+  section.appendChild(keywords);
+
+  const lunar = document.createElement("p");
+  lunar.className = "book-lunar";
+  lunar.textContent = [
+    entry.moon_phase,
+    entry.lunar_gate
+  ].filter(Boolean).join(" · ");
+  section.appendChild(lunar);
+
+  const meaning = document.createElement("p");
+  meaning.textContent = entry.meaning || "";
+  section.appendChild(meaning);
+
+  const oracle = document.createElement("p");
+  oracle.className = "book-oracle";
+  oracle.textContent = "“" + (entry.oracle || "") + "”";
+  section.appendChild(oracle);
+}
 function renderDetails(card) {
   const fields = [
     ["Injury", card.injury],
