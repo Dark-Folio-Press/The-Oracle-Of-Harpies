@@ -1052,7 +1052,15 @@ function openCard(card, position) {
 function closeModal() {
   document.getElementById("cardModal").style.display = "none";
 }
-
+function openInfo(section) {
+    if (section === 'about') {
+        document.getElementById('modalBody').innerHTML = `
+            <h2>The Oracle Of The Harpies</h2>
+            <p>Let me introduce you to the Harpies.</p>
+        `;
+        document.getElementById('cardModal').style.display = 'block';
+    }
+}
 // ─── Reading generator ───────────────────────────────────────────────────────
 
 function generateReading(flock) {
