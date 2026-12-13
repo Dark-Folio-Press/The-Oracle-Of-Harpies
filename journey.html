@@ -432,7 +432,9 @@ footer {
     <button class="btn" id="btnFlip">↻ Flip</button>
   </div>
 
-  <section class="details" id="extraDetails"></section>
+<section class="details little-book" id="littleBookDetails"></section>
+<section class="details little-book" id="littleBookDetails"></section>
+<section class="details" id="extraDetails"></section>
 
 </main>
 
@@ -452,39 +454,48 @@ const $ = id => document.getElementById(id);
 
 async function loadCards() {
   try {
-    const [cardsResponse, harpyResponse] = await Promise.all([
-      fetch("cards.json"),
-      fetch("harpy_cards.json")
-    ]);
+    const [cardsResponse, harpyResponse, littleBookResponse] = await Promise.all([
+  fetch("cards.json"),
+  fetch("harpy_cards.json"),
+  fetch("little_book.json")
+]);
 
-    if (!cardsResponse.ok || !harpyResponse.ok) {
-      throw new Error("Could not retrieve the card data files.");
-    }
+if (!cardsResponse.ok || !harpyResponse.ok || !littleBookResponse.ok) {
+  throw new Error("Could not retrieve the card data files.");
+}
 
-    const [baseCards, harpyData] = await Promise.all([
-      cardsResponse.json(),
-      harpyResponse.json()
-    ]);
+const [baseCards, harpyData, littleBookData] = await Promise.all([
+  cardsResponse.json(),
+  harpyResponse.json(),
+  littleBookResponse.json()
+]);
 
     const harpyByNumber = new Map(
-      harpyData.map(card => [Number(card.number), card])
-    );
+  harpyData.map(card => [Number(card.number), card])
+);
 
-        cards = baseCards
-      .map(card => ({
-        ...card,
-        ...(harpyByNumber.get(Number(card.number)) || {}),
-        // Preserve the complete card content from cards.json.
-        keywords: card.keywords,
-        meaning: card.meaning,
-        image: card.image,
-        oracle: card.oracle
-      }))
-      .sort((a, b) => Number(a.number) - Number(b.number));
+const littleBookByNumber = new Map(
+  littleBookData.map(card => [Number(card.number), card])
+);
 
-        if (cards.length !== 29) {
-      console.warn("Expected 29 cards. Loaded:", cards.length);
-    }
+cards = baseCards
+  .map(card => ({
+    ...card,
+    ...(harpyByNumber.get(Number(card.number)) || {}),
+    littleBook: littleBookByNumber.get(Number(card.number)) || null,
+
+    // Preserve the complete card content from cards.json.
+    keywords: card.keywords,
+    meaning: card.meaning,
+    image: card.image,
+    oracle: card.oracle
+  }))
+  .sort((a, b) => Number(a.number) - Number(b.number));
+
+if (cards.length !== 29) {
+  console.warn("Expected 29 cards. Loaded:", cards.length);
+}
+           
 
     $("journey").hidden = false;
     render(0);
