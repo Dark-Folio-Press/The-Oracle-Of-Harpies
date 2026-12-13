@@ -1097,6 +1097,35 @@ function openInfo(section) {
         document.getElementById('cardModal').style.display = 'block';
     }
 }
+  // ─── Complete Little Book popup ─────────────────────────────────────────────
+
+const bookModal = document.getElementById("littleBookModal");
+const bookButton = document.getElementById("btnLittleBook");
+const bookClose = document.getElementById("btnCloseBook");
+
+bookButton.addEventListener("click", () => {
+  bookModal.classList.add("open");
+  bookModal.setAttribute("aria-hidden", "false");
+});
+
+bookClose.addEventListener("click", () => {
+  bookModal.classList.remove("open");
+  bookModal.setAttribute("aria-hidden", "true");
+});
+
+bookModal.addEventListener("click", (event) => {
+  if (event.target === bookModal) {
+    bookModal.classList.remove("open");
+    bookModal.setAttribute("aria-hidden", "true");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    bookModal.classList.remove("open");
+    bookModal.setAttribute("aria-hidden", "true");
+  }
+});
 // ─── Reading generator ───────────────────────────────────────────────────────
 
 function generateReading(flock) {
