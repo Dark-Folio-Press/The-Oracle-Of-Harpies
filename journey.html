@@ -482,6 +482,21 @@ async function loadCards() {
       }))
       .sort((a, b) => Number(a.number) - Number(b.number));
 
+        if (cards.length !== 29) {
+      console.warn("Expected 29 cards. Loaded:", cards.length);
+    }
+
+    $("journey").hidden = false;
+    render(0);
+
+  } catch (error) {
+    console.error(error);
+    $("errorMessage").hidden = false;
+    $("errorMessage").textContent =
+      "The archive could not be opened. Please check that cards.json, harpy_cards.json and the images folder are present in the repository.";
+  }
+}
+
 function flipCard() {
   isFlipped = !isFlipped;
   $("cardInner").classList.toggle("flipped", isFlipped);
