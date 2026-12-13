@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Journey | The Oracle of the Harpies</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #0a0d1a;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --teal: #6ab3c0;
+  --parchment: #f5f0e8;
+  --purple: #7b3fa0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--navy);
+  font-family: 'EB Garamond', Georgia, serif;
+  min-height: 100vh;
+  color: var(--parchment);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1px 1px at 73% 8%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 40% 55%, rgba(255,255,255,.4), transparent),
+    radial-gradient(1px 1px at 88% 67%, rgba(255,255,255,.6), transparent),
+    radial-gradient(2px 2px at 30% 35%, rgba(201,168,76,.3), transparent);
+}
+
+header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+}
+
+header h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  color: var(--gold);
+  letter-spacing: .08em;
+  text-shadow: 0 0 20px rgba(201,168,76,.4);
+}
+
+header p {
+  color: var(--teal);
+  font-style: italic;
+  font-size: 1rem;
+  margin-top: .5rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: .9rem;
+}
+
+.back-link:hover {
+  color: var(--gold-light);
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 1.5rem auto 0;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.card-wrap {
+  width: clamp(260px, 42vw, 390px);
+  aspect-ratio: 2 / 3;
+  perspective: 1200px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.4,0,.2,1);
+  cursor: pointer;
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(201,168,76,.4);
+  box-shadow: 0 8px 40px rgba(0,0,0,.7),
+              0 0 60px rgba(201,168,76,.08);
+}
+
+.card-front {
+  background: #111;
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #0f1526, #1a1228);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow-y: auto;
+  gap: .55rem;
+}
+
+.card-back .num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  opacity: .7;
+}
+
+.card-back .title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.05rem;
+  color: var(--gold-light);
+}
+
+.card-back .kw {
+  color: var(--teal);
+  font-style: italic;
+  font-size: .9rem;
+}
+
+.card-back .divider {
+  width: 65%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  flex-shrink: 0;
+  margin: .2rem 0;
+}
+
+.card-back .section-heading {
+  color: var(--teal);
+  font-family: 'Cinzel', serif;
+  font-size: .7rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.card-back .body {
+  font-size: .91rem;
+  line-height: 1.5;
+  color: rgba(245,240,232,.9);
+  white-space: pre-line;
+}
+
+.card-back .oracle {
+  font-style: italic;
+  color: var(--gold-light);
+  font-size: .95rem;
+  line-height: 1.4;
+}
+
+.card-back .lunar {
+  color: var(--teal);
+  font-size: .8rem;
+  font-style: italic;
+}
+
+.progress-area {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 3rem);
+  max-width: 700px;
+  margin: 1.3rem auto 0;
+  text-align: center;
+}
+
+.progress-label {
+  color: rgba(245,240,232,.65);
+  font-size: .85rem;
+  margin-bottom: .5rem;
+}
+
+.progress-bar {
+  height: 3px;
+  background: rgba(255,255,255,.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  transition: width .4s ease;
+}
+
+.controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem .5rem;
+}
+
+.btn {
+  background: transparent;
+  border: 1px solid rgba(201,168,76,.5);
+  color: var(--gold);
+  font-family: 'EB Garamond', serif;
+  font-size: .95rem;
+  padding: .5rem 1.1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .25s;
+}
+
+.btn:hover {
+  background: rgba(201,168,76,.12);
+  border-color: var(--gold-light);
+}
+
+.btn:disabled {
+  opacity: .25;
+  cursor: default;
+}
+
+.btn-nav {
+  color: var(--teal);
+  border-color: rgba(106,179,192,.5);
+  font-size: 1.2rem;
+}
+
+.btn.active {
+  background: rgba(201,168,76,.18);
+  color: var(--gold-light);
+}
+
+.speed-wrap {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: rgba(255,255,255,.55);
+  font-size: .85rem;
+}
+
+.speed-wrap input {
+  accent-color: var(--gold);
+  width: 75px;
+}
+
+.flip-hint {
+  position: relative;
+  z-index: 1;
+  color: rgba(255,255,255,.35);
+  font-style: italic;
+  font-size: .8rem;
+  text-align: center;
+  padding: .5rem 1rem 1rem;
+}
+
+.details {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 1rem auto;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.details h2 {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--gold);
+  font-size: 1rem;
+  margin: 1.2rem 0 .5rem;
+}
+
+.details p {
+  color: var(--parchment);
+  line-height: 1.6;
+  margin: .35rem 0;
+}
+
+.details .detail-label {
+  color: var(--teal);
+  font-family: 'Cinzel', serif;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.error {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #e8a08a;
+  padding: 2rem;
+  max-width: 650px;
+  margin: auto;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: rgba(245,240,232,.4);
+  font-size: .85rem;
+}
+
+@media (max-width: 600px) {
+  .card-wrap {
+    width: min(82vw, 340px);
+  }
+
+  .card-back {
+    padding: .85rem;
+    gap: .4rem;
+  }
+
+  .card-back .body {
+    font-size: .82rem;
+  }
+
+  .card-back .title {
+    font-size: .9rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>The Oracle of the Harpies</h1>
+  <p>The Journey — From the Pearl to the Harpy</p>
+  <a class="back-link" href="./">◈ Return to the Oracle</a>
+</header>
+
+<div id="errorMessage" class="error" hidden></div>
+
+<main id="journey" hidden>
+
+  <div class="stage">
+    <div class="card-wrap">
+      <div class="card-inner" id="cardInner" role="button"
+           tabindex="0" aria-label="Flip card to reveal meaning">
+
+        <div class="card-face card-front">
+          <img id="cardImg" src="" alt="">
+        </div>
+
+        <div class="card-face card-back">
+          <div class="num" id="bNum"></div>
+          <div class="title" id="bTitle"></div>
+          <div class="kw" id="bKw"></div>
+          <div class="divider"></div>
+
+          <div class="section-heading">Meaning</div>
+          <div class="body" id="bBody"></div>
+
+          <div class="divider"></div>
+          <div class="section-heading">Oracle</div>
+          <div class="oracle" id="bOracle"></div>
+
+          <div class="lunar" id="bLunar"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-area">
+    <div class="progress-label" id="progressLabel"></div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="flip-hint">
+    Click or tap the card to reveal its meaning
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-nav" id="btnPrev" aria-label="Previous card">←</button>
+    <button class="btn" id="btnPlay">▶ Auto-play</button>
+    <button class="btn btn-nav" id="btnNext" aria-label="Next card">→</button>
+
+    <div class="speed-wrap">
+      <span>Speed</span>
+      <input type="range" id="speedSlider" min="1" max="10" value="4">
+      <span id="speedLabel">4s</span>
+    </div>
+
+    <button class="btn" id="btnFlip">↻ Flip</button>
+  </div>
+
+  <section class="details" id="extraDetails"></section>
+
+</main>
+
+<footer>
+  <p>Dark Folio Press · The Oracle of the Harpies</p>
+</footer>
+
+<script>
+let cards = [];
+let current = 0;
+let isFlipped = false;
+let isPlaying = false;
+let intervalId = null;
+let speed = 4000;
+
+const $ = id => document.getElementById(id);
+
+async function loadCards() {
+  try {
+    const [cardsResponse, harpyResponse] = await Promise.all([
+      fetch("cards.json"),
+      fetch("harpy_cards.json")
+    ]);
+
+    if (!cardsResponse.ok || !harpyResponse.ok) {
+      throw new Error("Could not retrieve the card data files.");
+    }
+
+    const [baseCards, harpyData] = await Promise.all([
+      cardsResponse.json(),
+      harpyResponse.json()
+    ]);
+
+    const harpyByNumber = new Map(
+      harpyData.map(card => [Number(card.number), card])
+    );
+
+        cards = baseCards
+      .map(card => ({
+        ...card,
+        ...(harpyByNumber.get(Number(card.number)) || {}),
+        // Preserve the complete card content from cards.json.
+        keywords: card.keywords,
+        meaning: card.meaning,
+        image: card.image,
+        oracle: card.oracle
+      }))
+      .sort((a, b) => Number(a.number) - Number(b.number));
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  $("cardInner").classList.toggle("flipped", isFlipped);
+}
+
+function render(index) {
+  const card = cards[index];
+  if (!card) return;
+
+  isFlipped = false;
+  $("cardInner").classList.remove("flipped");
+
+  $("cardImg").src = "images/" + card.image;
+  $("cardImg").alt = card.title;
+
+  $("bNum").textContent = String(card.number).padStart(2, "0");
+  $("bTitle").textContent = card.title;
+  $("bKw").textContent = Array.isArray(card.keywords)
+    ? card.keywords.join(" · ")
+    : card.keywords || "";
+
+  $("bBody").textContent = card.meaning || "";
+  $("bOracle").textContent = "“" + (card.oracle || "") + "”";
+
+  $("bLunar").textContent =
+    [card.lunar_day, card.lunar_phase, card.lunar_gate]
+      .filter(Boolean)
+      .join(" · ");
+
+  $("progressLabel").textContent =
+    `Card ${index + 1} of ${cards.length} · ${card.title}`;
+
+  $("progressFill").style.width =
+    ((index + 1) / cards.length * 100) + "%";
+
+  $("btnPrev").disabled = index === 0;
+  $("btnNext").disabled = index === cards.length - 1;
+
+  renderDetails(card);
+}
+
+function renderDetails(card) {
+  const fields = [
+    ["Injury", card.injury],
+    ["Disorientation", card.disorientation],
+    ["Restoration", card.restoration],
+    ["Sovereignty", card.sovereignty],
+    ["Gift", card.gift],
+    ["Theme", card.theme],
+    ["Shadow", card.shadow],
+    ["Loss", card.loss]
+  ];
+
+  const section = $("extraDetails");
+  section.replaceChildren();
+
+  const heading = document.createElement("h2");
+  heading.textContent = "From the Harpy's Archive";
+  section.appendChild(heading);
+
+  fields.forEach(([label, value]) => {
+    if (!value) return;
+
+    const item = document.createElement("p");
+
+    const name = document.createElement("span");
+    name.className = "detail-label";
+    name.textContent = label + ": ";
+
+    item.appendChild(name);
+    item.appendChild(document.createTextNode(value));
+    section.appendChild(item);
+  });
+}
+
+function navigate(direction) {
+  const next = current + direction;
+
+  if (next < 0 || next >= cards.length) return;
+
+  current = next;
+  render(current);
+}
+
+function stopPlay() {
+  isPlaying = false;
+  clearInterval(intervalId);
+  intervalId = null;
+
+  $("btnPlay").textContent = "▶ Auto-play";
+  $("btnPlay").classList.remove("active");
+}
+
+function togglePlay() {
+  if (isPlaying) {
+    stopPlay();
+    return;
+  }
+
+  if (current >= cards.length - 1) {
+    current = 0;
+    render(current);
+  }
+
+  isPlaying = true;
+  $("btnPlay").textContent = "Ⅱ Pause";
+  $("btnPlay").classList.add("active");
+
+  intervalId = setInterval(() => {
+    if (current >= cards.length - 1) {
+      stopPlay();
+      return;
+    }
+
+    current++;
+    render(current);
+
+    if (current >= cards.length - 1) {
+      stopPlay();
+    }
+  }, speed);
+}
+
+function updateSpeed() {
+  const value = Number($("speedSlider").value);
+  speed = value * 1000;
+  $("speedLabel").textContent = value + "s";
+
+  if (isPlaying) {
+    stopPlay();
+    togglePlay();
+  }
+}
+
+$("cardInner").addEventListener("click", flipCard);
+
+$("cardInner").addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    flipCard();
+  }
+});
+
+$("btnPrev").addEventListener("click", () => navigate(-1));
+$("btnNext").addEventListener("click", () => navigate(1));
+$("btnFlip").addEventListener("click", flipCard);
+$("btnPlay").addEventListener("click", togglePlay);
+$("speedSlider").addEventListener("input", updateSpeed);
+
+loadCards();
+</script>
+
+</body>
+</html>
