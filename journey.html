@@ -546,6 +546,7 @@ function render(index) {
   $("btnNext").disabled = index === cards.length - 1;
 
   renderDetails(card);
+  renderLittleBook(card);
 }
 
 function renderDetails(card) {
@@ -581,7 +582,43 @@ function renderDetails(card) {
     section.appendChild(item);
   });
 }
+function renderLittleBook(card) {
+  const section = $("littleBookDetails");
+  section.replaceChildren();
 
+  const entry = card.littleBook;
+  if (!entry) return;
+
+  const heading = document.createElement("h2");
+  heading.textContent = "A Little Book of Meanings";
+  section.appendChild(heading);
+
+  const title = document.createElement("p");
+  title.className = "detail-label";
+  title.textContent = entry.title;
+  section.appendChild(title);
+
+  const lunar = document.createElement("p");
+  lunar.textContent = [entry.moon_phase, entry.lunar_gate]
+    .filter(Boolean)
+    .join(" · ");
+  section.appendChild(lunar);
+
+  const keywords = document.createElement("p");
+  keywords.className = "detail-label";
+  keywords.textContent = entry.keywords || "";
+  section.appendChild(keywords);
+
+  const meaning = document.createElement("p");
+  meaning.textContent = entry.meaning || "";
+  meaning.style.whiteSpace = "pre-line";
+  section.appendChild(meaning);
+
+  const oracle = document.createElement("p");
+  oracle.innerHTML = "<em></em>";
+  oracle.querySelector("em").textContent = "“" + (entry.oracle || "") + "”";
+  section.appendChild(oracle);
+}
 function navigate(direction) {
   const next = current + direction;
 
