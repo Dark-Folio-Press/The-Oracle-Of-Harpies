@@ -1238,23 +1238,27 @@ function openInfo(section) {
 }
   // ─── Build the illustrated Little Book ──────────────────────────────────────
 
+
 async function renderLittleBook() {
   const content = document.getElementById("littleBookContent");
 
   content.innerHTML = "<p>Opening the ancient pages...</p>";
 
   try {
-    const [cardsResponse, bookResponse] = await Promise.all([
-      fetch("cards.json"),
-      fetch("little_book.json")
-    ]);
+    const [cardsResponse, bookResponse, sectionsResponse] =
+      await Promise.all([
+        fetch("cards.json"),
+        fetch("little_book.json"),
+        fetch("little_book_sections.html")
+      ]);
 
-    if (!cardsResponse.ok || !bookResponse.ok) {
+    if (!cardsResponse.ok || !bookResponse.ok || !sectionsResponse.ok) {
       throw new Error("Could not load the book files.");
     }
 
     const cards = await cardsResponse.json();
     const bookEntries = await bookResponse.json();
+    const sectionsHtml = await sectionsResponse.text();
 
     const cardImages = new Map(
       cards.map(card => [Number(card.number), card.image])
@@ -1273,7 +1277,23 @@ async function renderLittleBook() {
     const entries = [...bookEntries]
       .sort((a, b) => Number(a.number) - Number(b.number));
 
+    const divider = '<hr class="book-rule">';
+    const dividerIndex = sectionsHtml.indexOf(divider);
+
+    if (dividerIndex === -1) {
+      throw new Error("The book sections could not be separated.");
+    }
+
+    const introduction = sectionsHtml.slice(0, dividerIndex);
+    const remainingSections = sectionsHtml.slice(
+      dividerIndex + divider.length
+    );
+
     content.innerHTML = `
+      ${introduction}
+
+      ${divider}
+
       <h2>A Little Book of Meanings</h2>
 
       ${entries.map(card => {
@@ -1312,6 +1332,8 @@ async function renderLittleBook() {
           </article>
         `;
       }).join("")}
+
+      ${remainingSections}
     `;
 
   } catch (error) {
@@ -1320,6 +1342,7 @@ async function renderLittleBook() {
     console.error(error);
   }
 }
+
  // ─── Complete Little Book popup ─────────────────────────────────────────────
 
 const bookModal = document.getElementById("littleBookModal");
