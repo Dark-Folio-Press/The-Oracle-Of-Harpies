@@ -1,0 +1,263 @@
+[
+  {
+    "number": 0,
+    "title": "The Pearl",
+    "moon_phase": "New Moon",
+    "lunar_gate": "The Hidden Seed",
+    "keywords": "Potential • Void • Origin",
+    "meaning": "The Pearl represents pure possibility. It is the cosmic egg, the hidden treasure, the self before form. \n\nWithin the Pearl lies the every future possibility, challenge, gift, and transformation. When this card appears, you stand at the threshold of becoming.",
+    "oracle": "Trust what is gestating. Not all treasures are meant to be opened at once."
+  },
+  {
+    "number": 1,
+    "title": "The Ear",
+    "moon_phase": "Waxing Crescent",
+    "lunar_gate": "The First Whisper",
+    "keywords": "Unity • Beginning • Will",
+    "meaning": "This card signals a beginning, a call, or a declaration that can no longer remain unspoken.",
+    "oracle": "What is being called into existence?"
+  },
+  {
+    "number": 2,
+    "title": "The Inner Eye",
+    "moon_phase": "Waxing Crescent",
+    "lunar_gate": "Opening the Sight",
+    "keywords": "Reflection • Duality • Awareness",
+    "meaning": "Awareness awakens. You begin to perceive both the outer world and the landscape within.",
+    "oracle": "What is being reflected back to you?"
+  },
+  {
+    "number": 3,
+    "title": "The Shattered Shell",
+    "moon_phase": "Waxing Crescent",
+    "lunar_gate": "Breaking Open",
+    "keywords": "Creation • Growth • Emergence",
+    "meaning": "The Shell is both protection and limitation. It nurtures what is growing within until the time comes to emerge. This card often appears when a new identity, project, or phase of life is taking shape.",
+    "oracle": "Honor the process of becoming."
+  },
+  {
+    "number": 4,
+    "title": "The Hearthstone",
+    "moon_phase": "Waxing Crescent",
+    "lunar_gate": "Building Sanctuary",
+    "keywords": "Foundation • Stability • Belonging",
+    "meaning": "The Hearthstone represents home, roots, and the structures that sustain life. It asks you to consider what truly supports you and where your sense of belonging resides.",
+    "oracle": "Strengthen your foundations."
+  },
+  {
+    "number": 5,
+    "title": "The Selkie",
+    "moon_phase": "Waxing Crescent",
+    "lunar_gate": "Crossing the Threshold",
+    "keywords": "Change • Freedom • Transformation",
+    "meaning": "The Selkie belongs to two worlds and fully to neither. This card speaks of transition, liminality, and the courage required to cross thresholds. You may be shedding an old skin or answering a call to freedom.",
+    "oracle": "Trust the crossing."
+  },
+  {
+    "number": 6,
+    "title": "The Heart",
+    "moon_phase": "Waxing Crescent",
+    "lunar_gate": "Sacred Commitment",
+    "keywords": "Love • Choice • Devotion",
+    "meaning": "The Heart reminds us that every meaningful path requires commitment. This card asks what you are willing to nurture, protect, and sacrifice for.",
+    "oracle": "Let love guide your decision."
+  },
+  {
+    "number": 7,
+    "title": "The Satyr",
+    "moon_phase": "First Quarter",
+    "lunar_gate": "The Call",
+    "keywords": "Quest • Curiosity • Seeking",
+    "meaning": "The Satyr is the wanderer who follows instinct into mystery. This card signals a search for meaning, adventure, or deeper understanding. The journey itself is the teacher.",
+    "oracle": "Follow the path that awakens wonder."
+  },
+  {
+    "number": 8,
+    "title": "The Cave",
+    "moon_phase": "Waxing Gibbous",
+    "lunar_gate": "Descent",
+    "keywords": "Initiation • Mystery • Transformation",
+    "meaning": "The Cave is the threshold to the underworld. It is the place of solitude, revelation, and inner work. Enter willingly and what is hidden may become known.",
+    "oracle": "The answers lie within."
+  },
+  {
+    "number": 9,
+    "title": "The Bone Skull",
+    "moon_phase": "Waxing Gibbous",
+    "lunar_gate": "Ancient Memory",
+    "keywords": "Wisdom • Ancestry • Completion",
+    "meaning": "The Bone Skull carries the memory of those who came before. It reminds us that endings are teachers and that wisdom often emerges from loss.",
+    "oracle": "Listen to the voices of your ancestors."
+  },
+  {
+    "number": 10,
+    "title": "The Wheel",
+    "moon_phase": "Waxing Gibbous",
+    "lunar_gate": "Turning",
+    "keywords": "Cycles • Fate • Renewal",
+    "meaning": "The Wheel turns ceaselessly. Fortune rises and falls, seasons change, and every ending contains a beginning. The Sphinx reminds us that wisdom is found in understanding the pattern.",
+    "oracle": "What cycle is ready to turn?"
+  },
+  {
+    "number": 11,
+    "title": "The Mirror",
+    "moon_phase": "Waxing Gibbous",
+    "lunar_gate": "Seeing Clearly",
+    "keywords": "Truth • Awakening • Self-Knowledge",
+    "meaning": "The Mirror reveals what is, not what we wish to see. This card invites honesty, accountability, and clear perception.",
+    "oracle": "See yourself without distortion."
+  },
+  {
+    "number": 12,
+    "title": "The Bat",
+    "moon_phase": "Waxing Gibbous",
+    "lunar_gate": "Trusting the Dark",
+    "keywords": "Perspective • Surrender • Navigation",
+    "meaning": "The Bat moves through darkness by trusting senses beyond sight. This card suggests a pause, a reversal, or a shift in perspective.",
+    "oracle": "Trust what cannot yet be seen."
+  },
+  {
+    "number": 13,
+    "title": "The Thorn",
+    "moon_phase": "Waxing Gibbous",
+    "lunar_gate": "The Sacred Wound",
+    "keywords": "Transformation • Wounding • Awakening",
+    "meaning": "The Thorn pierces illusion. Though painful, its purpose is growth. This card often appears when a necessary change can no longer be avoided.",
+    "oracle": "Honor the lesson within the wound."
+  },
+  {
+    "number": 14,
+    "title": "The Angel",
+    "moon_phase": "Waxing Gibbous",
+    "lunar_gate": "Alchemy",
+    "keywords": "Balance • Integration • Alchemy",
+    "meaning": "The Angel pours one vessel into another, blending opposites into harmony. This card speaks of healing, moderation, and the sacred art of integration.",
+    "oracle": "Bring opposing forces into balance."
+  },
+  {
+    "number": 15,
+    "title": "The Torch",
+    "moon_phase": "Full Moon",
+    "lunar_gate": "Illumination",
+    "keywords": "Power • Desire • Responsibility",
+    "meaning": "The Torch illuminates and transforms. Fire can warm, guide, or destroy depending on how it is used.  This card asks you to wield your power consciously.",
+    "oracle": "Carry your fire wisely."
+  },
+  {
+    "number": 16,
+    "title": "The Lightning",
+    "moon_phase": "Waning Gibbous",
+    "lunar_gate": "Revelation",
+    "keywords": "Revelation • Liberation • Change",
+    "meaning": "Lightning arrives without warning. It shatters false structures and illuminates hidden truths in a single flash.",
+    "oracle": "Let what no longer serves be struck away."
+  },
+  {
+    "number": 17,
+    "title": "The Starling",
+    "moon_phase": "Waning Gibbous",
+    "lunar_gate": "The Greater Pattern",
+    "keywords": "Hope • Guidance • Destiny",
+    "meaning": "The Starling flies within a greater pattern of murmuration . This card suggests synchronicity, community, and trust in a larger unfolding.",
+    "oracle": "Follow the signs."
+  },
+  {
+    "number": 18,
+    "title": "The Moon",
+    "moon_phase": "Waning Gibbous",
+    "lunar_gate": "Dreaming",
+    "keywords": "Dreams • Intuition • Mystery",
+    "meaning": "The Moon governs the hidden currents of the psyche. It invites you into the realm of dreams, symbols, and subconscious wisdom.",
+    "oracle": "Listen to what rises from the depths."
+  },
+  {
+    "number": 19,
+    "title": "The Sun",
+    "moon_phase": "Waning Gibbous",
+    "lunar_gate": "Embodiment",
+    "keywords": "Consciousness • Vitality • Illumination",
+    "meaning": "The Sun reveals what was hidden and nourishes what is true. This card brings clarity, confidence, and life-giving energy.",
+    "oracle": "Step into the light of awareness."
+  },
+  {
+    "number": 20,
+    "title": "The Well",
+    "moon_phase": "Waning Gibbous",
+    "lunar_gate": "Renewal",
+    "keywords": "Source • Wisdom • Renewal",
+    "meaning": "The Well connects the visible world to hidden waters below. It is a place of healing, memory, and deep knowing.",
+    "oracle": "Draw nourishment  from your deepest source."
+  },
+  {
+    "number": 21,
+    "title": "The Mountain",
+    "moon_phase": "Last Quarter",
+    "lunar_gate": "Perspective",
+    "keywords": "Mastery • Attainment • Perspective",
+    "meaning": "The Mountain is the summit earned through perseverance. It represents achievement, wisdom, and the view gained through effort.",
+    "oracle": "Honor how far you have come."
+  },
+  {
+    "number": 22,
+    "title": "Atlas",
+    "moon_phase": "Waning Crescent",
+    "lunar_gate": "Discernment",
+    "keywords": "Responsibility • Endurance • Legacy",
+    "meaning": "Atlas bears the heavens. This card speaks of stewardship, duty, and the strength required to support something greater than oneself.",
+    "oracle": "Carry only what is truly yours to bear."
+  },
+  {
+    "number": 23,
+    "title": "The Hawk",
+    "moon_phase": "Waning Crescent",
+    "lunar_gate": "Higher Vision",
+    "keywords": "Vision • Clarity • Expansion",
+    "meaning": "The Hawk sees what others miss. This card sharpens perspective and reveals opportunities hidden from ground level.",
+    "oracle": "Rise above the situation and observe."
+  },
+  {
+    "number": 24,
+    "title": "The Storm",
+    "moon_phase": "Waning Crescent",
+    "lunar_gate": "Purification",
+    "keywords": "Power • Action • Transformation",
+    "meaning": "The Storm clears stagnant air and reshapes the landscape. It is a force of change that cannot be ignored.",
+    "oracle": "Become the force that clears the obstacles between you and the future."
+  },
+  {
+    "number": 25,
+    "title": "The Vulture",
+    "moon_phase": "Waning Crescent",
+    "lunar_gate": "Transmutation",
+    "keywords": "Purification • Release • Wisdom",
+    "meaning": "The Vulture transforms death into life. Nothing is wasted. This card asks you to release what has completed its purpose.",
+    "oracle": "Let what no longer nourishes you, fall away."
+  },
+  {
+    "number": 26,
+    "title": "The Eye of Horus",
+    "moon_phase": "Waning Crescent",
+    "lunar_gate": "Restoration",
+    "keywords": "Restoration • Wholeness • Divine Sight",
+    "meaning": "The Eye of Horus was destroyed and then healed. The restored eye was called the Wedjat meaning \"whole\" or \"healthy\". This card symbolizes healing, protection, and the restoration of vision after loss.",
+    "oracle": "trust your insights"
+  },
+  {
+    "number": 27,
+    "title": "The Goat",
+    "moon_phase": "Balsamic Moon",
+    "lunar_gate": "The Final Ascent",
+    "keywords": "Mastery • Perseverance • Achievement",
+    "meaning": "The Goat climbs where others cannot. It represents discipline, resilience, and the final ascent toward realization.",
+    "oracle": "Keep climbing. The summit is near."
+  },
+  {
+    "number": 28,
+    "title": "The Harpy",
+    "moon_phase": "Dark Moon",
+    "lunar_gate": "Sovereignty",
+    "keywords": "Sovereignty • Justice • Revelation",
+    "meaning": "The Harpy is the culmination of the journey. Once feared and misunderstood, she emerges as a guardian of sacred balance and divine justice. She has crossed every threshold and integrated every lesson.",
+    "oracle": "Stand fully in your power. What you have become cannot be undone."
+  }
+]
